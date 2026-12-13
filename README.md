@@ -19,4 +19,3 @@ Raw generated CSV/JSONL files are not committed. Output artifacts include:
 - `polars_explain.txt`
 - `REPORT.md`
 - `DECISIONS.md`
-- `AI_USAGE.md`
