@@ -1,4 +1,5 @@
 import json
+import time
 import unicodedata
 from pathlib import Path
 
@@ -69,8 +70,21 @@ customers["city"] = (
     .fillna("")
     .map(lambda value: unicodedata.normalize("NFC", str(value).strip()))
 )
-customers["city"] = customers["city"].str.lower().map(
-    lambda value: city_map.get(value, unicodedata.normalize("NFC", value))
+customers["city"] = (
+    customers["city"]
+    .str.lower()
+    .replace({
+        "baku": "Bakı",
+        "bakı": "Bakı",
+        "baki": "Bakı",
+        "gence": "Gəncə",
+        "gəncə": "Gəncə",
+        "ganja": "Gəncə",
+        "sumqayıt": "Sumqayıt",
+        "sumgait": "Sumqayıt",
+        "lənkəran": "Lənkəran",
+        "lankaran": "Lənkəran",
+    })
 )
 
 # Order duplicate and field normalization
@@ -235,3 +249,71 @@ Path("analysis_summary.json").write_text(
     json.dumps(summary, ensure_ascii=False, indent=2),
     encoding="utf-8",
 )
+
+
+def pandas_benchmark_run():
+    customers_b = pd.read_json(CUSTOMERS_FILE, lines=True).drop_duplicates().copy()
+    customers_b["city"] = (
+        customers_b["city"].fillna("").map(
+            lambda value: unicodedata.normalize("NFC", str(value).strip())
+        ).str.lower().replace({
+            "baku": "Bakı", "bakı": "Bakı", "baki": "Bakı",
+            "gence": "Gəncə", "gəncə": "Gəncə", "ganja": "Gəncə",
+            "sumqayıt": "Sumqayıt", "sumgait": "Sumqayıt",
+            "lənkəran": "Lənkəran", "lankaran": "Lənkəran",
+        })
+    )
+    orders_b = pd.read_csv(ORDERS_FILE).drop_duplicates().copy()
+    orders_b["status"] = orders_b["status"].str.strip().str.lower()
+    orders_b["order_date"] = pd.to_datetime(
+        orders_b["order_date"], format="%d.%m.%Y", errors="coerce"
+    )
+    orders_b["amount"] = pd.to_numeric(orders_b["amount"], errors="coerce")
+    orders_b = orders_b.loc[
+        orders_b["order_date"].notna()
+        & (orders_b["order_date"] < pd.Timestamp("2027-01-01"))
+        & orders_b["amount"].notna()
+        & (orders_b["amount"] >= 0)
+    ].copy()
+    median = orders_b["amount"].median()
+    orders_b = orders_b.loc[orders_b["amount"] <= median * 20].copy()
+    merged_b = orders_b.merge(
+        customers_b, how="inner", on="customer_id", validate="many_to_one"
+    )
+    merged_b["month"] = merged_b["order_date"].dt.to_period("M").astype(str)
+    return pd.pivot_table(
+        merged_b.loc[merged_b["status"] == "completed"],
+        index="city",
+        columns="month",
+        values="amount",
+        aggfunc="sum",
+        fill_value=0,
+    )
+
+
+pandas_times = []
+for _ in range(3):
+    start = time.perf_counter()
+    pandas_benchmark_pivot = pandas_benchmark_run()
+    pandas_times.append(time.perf_counter() - start)
+
+pandas_avg = sum(pandas_times) / 3
+polars_benchmark_pivot = pd.read_csv("polars_city_month_revenue.csv").set_index("city")
+pandas_compare = pandas_benchmark_pivot.sort_index()
+polars_compare = polars_benchmark_pivot.reindex(columns=pandas_compare.columns).sort_index()
+
+benchmark = {
+    "student_id": STUDENT_ID,
+    "pandas_avg_seconds": pandas_avg,
+    "pandas_runs_seconds": pandas_times,
+    "pivot_equal_with_polars": bool(
+        pandas_compare.round(6).equals(polars_compare.round(6))
+    ),
+}
+Path("pandas_benchmark.json").write_text(
+    json.dumps(benchmark, ensure_ascii=False, indent=2),
+    encoding="utf-8",
+)
+print("\nPandas benchmark times:", pandas_times)
+print("Pandas average:", pandas_avg)
+print("Pivot equal with Polars:", benchmark["pivot_equal_with_polars"])

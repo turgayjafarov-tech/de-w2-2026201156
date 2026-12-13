@@ -1,0 +1,10 @@
+{
+  "student_id": "2026201156",
+  "pandas_avg_seconds": 0.10635743330931291,
+  "pandas_runs_seconds": [
+    0.10778829996706918,
+    0.11025099997641519,
+    0.10103299998445436
+  ],
+  "pivot_equal_with_polars": true
+}

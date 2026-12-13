@@ -1,0 +1,37 @@
+SORT BY [col("city")]
+   WITH_COLUMNS:
+   [col("2026-01").fill_null([0.0]), col("2026-02").fill_null([0.0]), col("2026-03").fill_null([0.0]), col("2026-04").fill_null([0.0]), col("2026-05").fill_null([0.0]), col("2026-06").fill_null([0.0]), col("2026-07").fill_null([0.0]), col("2026-08").fill_null([0.0]), col("2026-09").fill_null([0.0]), col("2026-10").fill_null([0.0]), col("2026-11").fill_null([0.0]), col("2026-12").fill_null([0.0])] 
+    AGGREGATE[maintain_order: false]
+      [col("revenue").filter(col("month") ==v "2026-01").sum().alias("2026-01"), col("revenue").filter(col("month") ==v "2026-02").sum().alias("2026-02"), col("revenue").filter(col("month") ==v "2026-03").sum().alias("2026-03"), col("revenue").filter(col("month") ==v "2026-04").sum().alias("2026-04"), col("revenue").filter(col("month") ==v "2026-05").sum().alias("2026-05"), col("revenue").filter(col("month") ==v "2026-06").sum().alias("2026-06"), col("revenue").filter(col("month") ==v "2026-07").sum().alias("2026-07"), col("revenue").filter(col("month") ==v "2026-08").sum().alias("2026-08"), col("revenue").filter(col("month") ==v "2026-09").sum().alias("2026-09"), col("revenue").filter(col("month") ==v "2026-10").sum().alias("2026-10"), col("revenue").filter(col("month") ==v "2026-11").sum().alias("2026-11"), col("revenue").filter(col("month") ==v "2026-12").sum().alias("2026-12")] BY [col("city")]
+      FROM
+      AGGREGATE[maintain_order: false]
+        [col("amount").sum().alias("revenue")] BY [col("city"), col("month")]
+        FROM
+        simple π 3/3 ["city", "month", "amount"]
+           WITH_COLUMNS:
+           [col("order_date").dt.to_string().alias("month")] 
+            simple π 3/3 ["order_date", "amount", "city"]
+              INNER JOIN:
+              LEFT PLAN ON: [col("customer_id")]
+                simple π 3/3 ["order_date", "amount", ... 1 other column]
+                  FILTER ((((col("order_date").is_not_null() & (col("order_date") < "2027-01-01".str.strptime(["raise"]))) & (col("amount") >= 0.0)) & (col("amount") <= 662.8)) & (col("status") == "completed")).alias("amount")
+                  FROM
+                    simple π 4/4 ["order_date", "amount", ... 2 other columns]
+                       WITH_COLUMNS:
+                       [col("status").str.strip_chars([null]).str.to_lowercase(), col("order_date").str.strptime(["raise"]), col("amount").cast(Float64)] 
+                        simple π 4/4 ["customer_id", "order_date", ... 2 other columns]
+                          UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+                            Csv SCAN [orders_2026201156.csv]
+                            PROJECT */5 COLUMNS
+                            ESTIMATED ROWS: 80684
+              RIGHT PLAN ON: [col("customer_id")]
+                FILTER col("city").is_not_null()
+                FROM
+                  simple π 2/2 ["city", "customer_id"]
+                     WITH_COLUMNS:
+                     [col("city").str.strip_chars([null]).str.to_lowercase().replace([["baku", "bakı", … "lankaran"], ["Bakı", "Bakı", … "Lənkəran"]])] 
+                      simple π 2/2 ["customer_id", "city"]
+                        UNIQUE[maintain_order: false, keep_strategy: Any] BY None
+                          NDJson SCAN [customers_2026201156.jsonl]
+                          PROJECT */4 COLUMNS
+              END INNER JOIN

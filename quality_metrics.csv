@@ -1,0 +1,11 @@
+﻿ölçü,problem,say,yoxlama
+Tamlıq,customers.email boşdur,81,Müştəri cədvəlində NaN/boş email sayı
+Tamlıq,orders.amount N/A/boşdur,209,Sifariş cədvəlində sayısal olmayan və ya boş amount sayı
+Unikallıq,Tam təkrarlanan müştəri sətri,27,Tam eyni müştəri sətrinin təkrar sayı
+Unikallıq,Tam təkrarlanan sifariş sətri,381,Tam eyni sifariş sətrinin təkrar sayı
+Düzgünlük,Mənfi sifariş məbləği,314,0-dan kiçik məbləğ sayı
+Düzgünlük,Müştərisi tapılmayan sifariş,817,Müştəri cədvəlində customer_id olmayan sifariş sayı
+Ardıcıllıq,Şəhər variantları,10,NFC və whitespace təmizlənmədən əvvəl city unikallıq sayıdan alternativ say
+Ardıcıllıq,Status variantları,3,completed/Completed kimi case fərqi olan status variantlarının sayı
+Vaxtında olma,Gələcək tarixli sifariş,127,2027-01-01 və ya sonrakı tarixli sifariş sayı
+Dəqiqlik,Medianin 20 dəfəsindən böyük məbləğ,147,Original amount məbləğində limit=662.80

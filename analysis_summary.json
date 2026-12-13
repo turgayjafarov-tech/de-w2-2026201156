@@ -1,0 +1,14 @@
+{
+  "student_id": "2026201156",
+  "initial_orders": 61537,
+  "initial_customers": 2183,
+  "final_matched_orders": 59557,
+  "unmatched_orders": 805,
+  "first_second_median_days": 8.5,
+  "top_city_month": [
+    "Lənkəran",
+    "2026-02"
+  ],
+  "top_revenue": 33357.97,
+  "extreme_limit": 662.8
+}

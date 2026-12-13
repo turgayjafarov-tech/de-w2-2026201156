@@ -1,0 +1,8 @@
+﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+Müştəri cədvəlində tam dublikatları sil,2183,2156,27,"Eyni customer_id, city, email və phone sətri təkrar idi"
+Sifariş cədvəlində tam dublikatları sil,61537,61156,381,Tam eyni sifariş sətri təkrar daxil idi
+Tarixi pozuntuları sil,61156,61029,127,Formatı oxuna bilməyən və 2027-ci ilə aid gələcək tarixlər silindi
+Sayısal olmayan məbləğləri sil,61029,60821,208,N/A dəyərləri real sənəd vasitəsilə istifadə edilə bilməz
+Mənfi məbləğləri sil,60821,60508,313,Mənfi satış məbləği biznes baxımından qeyri-mümkündür
+Həddindən artıq böyük məbləğləri sil,60508,60362,146,Mediandan 20 dəfədən çox olan məbləğlər silindi (limit=662.80)
+Müştərisi tapılmayan sifarişləri at,60362,59557,805,805 sətir müştəri tablında yoxdur; city analizi üçün atıldı

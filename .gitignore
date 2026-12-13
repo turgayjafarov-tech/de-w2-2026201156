@@ -3,3 +3,9 @@
 *.xlsx
 __pycache__/
 .ipynb_checkpoints/
+.vscode/
+pandas_output.txt
+!cleaning_log.csv
+!quality_metrics.csv
+!city_month_revenue_pivot.csv
+!polars_city_month_revenue.csv
