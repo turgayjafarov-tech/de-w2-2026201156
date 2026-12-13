@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <title>Week 2 - 2026201156</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; margin: 24px; color: #1f2937; }
+    .meta { background: #111827; color: white; padding: 12px; border-radius: 8px; }
+    table { border-collapse: collapse; margin-top: 16px; width: 100%; }
+    th, td { border: 1px solid #d1d5db; padding: 7px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: #e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="meta">
+    whoami: win-fvssmfgfcu7\user &nbsp; | &nbsp;
+    date: 2026-12-14 03:11:20 &nbsp; | &nbsp;
+    ID: 2026201156
+  </div>
+  <h1>Həftə 2 - Çirkli datanın təmizlənməsi</h1>
+  <h2>Təmizləmə jurnalı</h2>
+  <table>
+    <tr><th>Addım</th><th>Əvvəl</th><th>Sonra</th><th>Təsir</th></tr>
+    <tr><td>Müştəri dublikatları</td><td>2183</td><td>2156</td><td>27</td></tr>
+    <tr><td>Sifariş dublikatları</td><td>61537</td><td>61156</td><td>381</td></tr>
+    <tr><td>Tarix pozuntuları</td><td>61156</td><td>61029</td><td>127</td></tr>
+    <tr><td>N/A məbləğlər</td><td>61029</td><td>60821</td><td>208</td></tr>
+    <tr><td>Mənfi məbləğlər</td><td>60821</td><td>60508</td><td>313</td></tr>
+    <tr><td>Böyük outlier-lər</td><td>60508</td><td>60362</td><td>146</td></tr>
+    <tr><td>Unmatched müştərilər</td><td>60362</td><td>59557</td><td>805</td></tr>
+  </table>
+  <h2>City × ay pivotu</h2>
+  <table>
+    <tr><th>City</th><th>2026-01</th><th>2026-02</th><th>2026-03</th><th>2026-12</th></tr>
+    <tr><td>Bakı</td><td>27104.70</td><td>31426.95</td><td>30971.90</td><td>26511.33</td></tr>
+    <tr><td>Gəncə</td><td>26819.83</td><td>28011.82</td><td>26240.05</td><td>23831.62</td></tr>
+    <tr><td>Lənkəran</td><td>29229.25</td><td>33357.97</td><td>28573.57</td><td>31032.00</td></tr>
+    <tr><td>Sumqayıt</td><td>26436.85</td><td>26825.40</td><td>26825.40</td><td>26939.82</td></tr>
+  </table>
+  <p><strong>1-ci/2-ci sifariş medianı:</strong> 8.5 gün |
+     <strong>Ən çox gəlir:</strong> Lənkəran / 2026-02 / 33357.97</p>
+  <p><strong>Pandas:</strong> 0.10636 s |
+     <strong>Polars:</strong> 0.02784 s |
+     <strong>Pivot eynidir:</strong> Bəli</p>
+</body>
+</html>
